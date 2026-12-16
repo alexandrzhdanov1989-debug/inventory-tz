@@ -1,25 +1,31 @@
-РЕЕСТР ТЗ — ПРОМЕЖУТОЧНАЯ СБОРКА PWA, 15.12.2026
+REESTR TZ — PWA v0.3 (LIVE UPDATE TEST)
 
-Это обновление существующего прототипа, а НЕ завершённая реализация всех согласованных требований.
+DEPLOY TO THE EXISTING GITHUB PAGES REPOSITORY
+1. First make a GitHub backup: download the current repository ZIP or create a commit before replacing files.
+2. Copy ONLY the files in this folder to the repository's published root:
+   index.html, app.js, style.css, manifest.webmanifest, icon.svg, sw.js.
+3. Commit the changes and wait for GitHub Pages to finish deployment.
+4. Open the same PWA URL. Do not uninstall the PWA and do not clear Safari/Chrome website data.
+5. The new service-worker cache is inventory-tz-v4. IndexedDB name is unchanged and DB schema upgrades from v2 to v3 without clearing existing records.
+6. In PWA -> Резерв, export a local backup before changing any data.
+7. Load TZ_Base_r0001.json using "Обновление общей базы и списка сотрудников". This file is distributed separately in the private-data folder of the full archive. Do not upload it to GitHub.
+8. Select your own full name. The profile is stored on this device.
 
-РЕАЛИЗОВАНО
-- Локальный выбор исполнителя из 16 согласованных сотрудников. По этому профилю отмечаются проверки и события; Пароли и настоящая авторизация пока НЕ реализованы.
-- Приоритет записей собственного ПХ в списке, полный обзор реестра сохраняется. У сотрудников Защитного оба ПХ приоритетны.
-- При выборе уже установленного дисплея, приёмника или мотора показываются текущая машина и ПХ, затем запрашивается подтверждение. Перемещение обновляет обе карточки одной транзакцией IndexedDB.
-- Журнал событий и автоматический локальный снимок перед переносом, восстановлением и импортом.
-- Единый обменный JSON (экспорт/импорт). В случае разных версий карточки изменения не перезаписываются, а регистрируются как конфликт. Проверка дублирующихся серийных номеров при импорте.
-- Экспорт в настоящий XLSX с одним листом «База данных» и исходными 36 столбцами плюс 5 служебных колонок. Работает офлайн без внешних библиотек.
-- Существующий формат исходной базы и резервных JSON сохранён.
+WHAT TO TEST
+- Existing local records and edits are still visible after the app update.
+- New common base shows revision TZ-REV-0001 and 643 source records.
+- Employee selector shows the 16 active profiles from the shared base.
+- The profile remains selected after closing/reopening the PWA.
+- Offline opening works after the first successful load.
+- Shared-base update does not discard local edits; a conflict is shown if both sides changed the same card.
 
-ПОКА НЕ РЕАЛИЗОВАНО
-- Настоящий парольный вход с безопасной системой выдачи учётных данных. Выбор исполнителя сейчас доступен на каждом телефоне без пароля.
-- Полноценный нормализованный учёт произвольного количества устройств одного типа, комплекты, штатное оборудование.
-- Редактор моделей и синонимов, редактирование совместимости, активаций и подписок.
-- Интерфейс административного разрешения конфликтов, сравнение независимых операций по версиям, полная проверка изменений каждого поля.
-- Экспорт нескольких однотипных устройств в одной ячейке, поскольку текущая схема хранит не более одного устройства каждого типа на машину.
-- Централизованное подтверждение доставки JSON сотрудникам. Поле ПХ для новых записей от сотрудников Холдинга вводится вручную.
+NOT READY YET
+- Do not send employee exchange JSON to the administrator yet.
+- Do not use the local backup JSON as an administrator import package.
+- The PWA full export and the admin merge/import format are still being aligned.
+- The administrator's import page is not yet the production receiver for PWA files.
 
-ВАЖНО
-Не загружайте полученную сборку в основной GitHub Pages без резервного JSON со всех устройств и пилотного теста на отдельном адресе.
-Данные текущего приложения в IndexedDB остаются на устройствах при обычном обновлении файлов. Восстановление JSON намеренно заменяет данные; перед ним создаётся локальный снимок.
-Перед публикацией убедитесь, что приложения установлены на одноимённых домене/пути. Открытие файлов ZIP само по себе не переносит данные между телефонами.
+DATA SAFETY
+- Never upload JSON files with equipment/serial data to GitHub Pages.
+- Do not clear browser storage, uninstall the PWA, or delete IndexedDB during this test.
+- Each employee should export a local backup to Files before the update.
