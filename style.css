@@ -11,3 +11,9 @@
 /* Original user-provided silhouette pictures in the PWA bottom navigation. */
 .tab .nav-icon img{width:30px;height:29px;display:block;object-fit:contain;object-position:center;filter:none}
 .tab[data-route="trailer"] .nav-icon img{width:34px;height:29px}
+
+/* PH selection precedes status selection on all three inventory lists. */
+.ph-filters{background:#fff;border:1px solid var(--border);border-radius:14px;padding:13px;margin:0 0 14px}
+.ph-filters .chips{margin-top:5px}
+.ph-filters .tagbtn{font-size:12px;padding:9px 11px;min-height:40px}
+.ph-filters .hint{margin:9px 0 0}

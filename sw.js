@@ -1,5 +1,5 @@
-const CACHE='inventory-tz-v13-refresh-fixed';
-const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./nav-tractor.png','./nav-seeder.png','./style.css?v=12','./app.js?v=12','./nav-tractor.png?v=12','./nav-seeder.png?v=12'];
+const CACHE='inventory-tz-v14-ph-filter';
+const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png','./nav-tractor.png','./nav-seeder.png','./style.css?v=13','./app.js?v=13','./nav-tractor.png?v=12','./nav-seeder.png?v=12'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith('inventory-tz-')&&key!==CACHE)await caches.delete(key)}await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{
