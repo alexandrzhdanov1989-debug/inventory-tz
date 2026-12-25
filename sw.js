@@ -1,4 +1,4 @@
-const CACHE='inventory-tz-v20-brand';
+const CACHE='inventory-tz-v21-base-date';
 const ASSETS=['./','./index.html','./style.css','./app.js','./manifest.webmanifest','./manifest.webmanifest?v=20','./icon-192.png','./icon-192.png?v=20','./icon-512.png','./icon-512.png?v=20','./apple-touch-icon.png','./apple-touch-icon.png?v=20','./nav-tractor.png','./nav-seeder.png','./style.css?v=20','./app.js?v=20','./nav-tractor.png?v=12','./nav-seeder.png?v=12'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys()){if(key.startsWith('inventory-tz-')&&key!==CACHE)await caches.delete(key)}await self.clients.claim()})()));
